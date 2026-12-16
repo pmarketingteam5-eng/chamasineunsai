@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>차 마시는 사이</title>
+
+  <!-- 글꼴: 모든 글자를 픽셀 폰트 '갈무리'로. 인터넷이 없으면 기본 글꼴로 표시됩니다. -->
+  <link href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 게임 화면. 1920×1008 기준으로 그리고 창 크기에 맞춰 통째로 확대·축소합니다. -->
+  <div id="stage"></div>
+
+  <!-- 휴대폰을 세로로 들었을 때 안내 -->
+  <div id="rotate-notice">
+    <div class="rotate-card">휴대폰을 가로로 돌려 주세요</div>
+  </div>
+
+  <!-- 모듈 없이 순서대로 불러옵니다. index.html을 더블클릭해도 실행됩니다. -->
+  <script src="js/config.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/stage.js"></script>
+  <script src="js/sfx.js"></script>  <!-- 효과음 -->
+  <script src="js/liveBg.js"></script>  <!-- 움직이는 창밖 풍경 -->
+  <script src="js/profile.js"></script>  <!-- 왼쪽 위 내 캐릭터 프로필 -->
+  <script src="js/scenes/prologue.js"></script>
+  <script src="js/scenes/characterSelect.js"></script>
+  <script src="js/scenes/wardrobe.js"></script>
+  <script src="js/scenes/cafe.js"></script>
+  <script src="js/scenes/table.js"></script>
+  <script src="js/scenes/teaSelect.js"></script>
+  <script src="js/scenes/addLeaves.js"></script>
+  <script src="js/scenes/brew.js"></script>
+  <script src="js/scenes/pour.js"></script>
+  <script src="js/cupLiquid.js"></script>
+  <script src="js/scenes/drink.js"></script>
+  <script src="js/stampBoard.js"></script>
+  <script src="js/letterReader.js"></script>
+  <script src="js/cheerFilter.js"></script>
+  <script src="js/cheerServer.js"></script>
+  <script src="js/cheerWrite.js"></script>
+  <script src="js/cheerBoard.js"></script>
+  <script src="js/scenes/letter.js"></script>
+  <script src="js/scenes/stampBook.js"></script>
+  <script src="js/scenes/ending.js"></script>
+  <script src="js/devMenu.js"></script>  <!-- 개발자 메뉴 (Shift+S). 배포 땐 이 줄 삭제 -->
+  <script src="js/main.js"></script>
+</body>
+</html>
