@@ -74,10 +74,11 @@ window.Sfx = (function () {
 
   // ----- 화면을 누를 때마다 딸깍 (편지 뜯기·넘기기처럼 제 소리가 있을 땐 쉼) -----
   let clickOff = 0;
+  let sceneClick = true;   // 장면이 { click: false } 면 그 장면에선 딸깍 없음
   if (S.clickEverywhere !== false) {
     window.addEventListener('pointerdown', (e) => {
       if (e.button != null && e.button !== 0) return;
-      if (clickOff > 0) return;
+      if (clickOff > 0 || !sceneClick) return;
       play('click');
     }, true);
   }
@@ -119,5 +120,8 @@ window.Sfx = (function () {
   window.addEventListener('pointerdown', () => { if (bgmWanted) bgmStart(); }, true);
   window.addEventListener('keydown', () => { if (bgmWanted) bgmStart(); }, true);
 
-  return { play, tap, bgm: { start: bgmStart, stop: bgmStop } };
+  // 장면이 바뀌면: 그 장면의 딸깍 켜기/끄기, 이전 장면에서 기다리던 '편지 소리 누름'은 풀기
+  function setSceneClick(on) { sceneClick = !!on; clickOff = 0; }
+
+  return { play, tap, setSceneClick, bgm: { start: bgmStart, stop: bgmStop } };
 })();

@@ -17,6 +17,7 @@ window.Scenes.brew = function () {
 
   // 배경: 홈(S0)과 같은 또렷한 창가 (흐림·어두운 막 없음)
   const bg = el('div', 'cafe-bg');
+  bg.dataset.blurred = '1'; // 살짝 흐린 배경 (폰에서는 움직이지 않게)
   paintBackground(bg, window.Save.get('background') || 'hangang');
   root.appendChild(bg);
 

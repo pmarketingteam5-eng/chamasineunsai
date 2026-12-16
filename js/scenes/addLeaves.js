@@ -643,5 +643,5 @@ window.Scenes.addLeaves = function () {
     });
   }
 
-  return { el: root, start, destroy };
+  return { el: root, start, destroy, click: false }; // 이 장면에선 딸깍 소리 없음
 };

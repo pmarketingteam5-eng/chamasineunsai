@@ -2,11 +2,12 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
   <title>차 마시는 사이</title>
+  <!-- 폰·태블릿(터치 화면)이면 가벼운 모드: 흐린 배경은 멈춘 그림, 창밖 움직임은 덜 자주 (주소 끝에 ?lite 를 붙여도 켜짐) -->
+  <script>try{if(matchMedia('(pointer: coarse)').matches||/[?&]lite/.test(location.search))document.documentElement.classList.add('lite')}catch(e){}</script>
 
-  <!-- 글꼴: 모든 글자를 픽셀 폰트 '갈무리'로. 인터넷이 없으면 기본 글꼴로 표시됩니다. -->
-  <link href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css" rel="stylesheet" />
+  <!-- 글꼴: 픽셀 폰트 '갈무리' 파일을 게임 폴더(assets/fonts)에 넣어 두어 인터넷이 없어도 그대로 보입니다. -->
 
   <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -47,6 +48,7 @@
   <script src="js/scenes/stampBook.js"></script>
   <script src="js/scenes/ending.js"></script>
   <script src="js/devMenu.js"></script>  <!-- 개발자 메뉴 (Shift+S). 배포 땐 이 줄 삭제 -->
+  <script src="js/preload.js"></script>  <!-- 처음 한 번 그림 미리 받기 (로딩 화면) -->
   <script src="js/main.js"></script>
 </body>
 </html>

@@ -29,9 +29,18 @@
     }
   });
 
-  if (window.Save.get('prologueDone')) {
-    window.Stage.go(() => window.Scenes.cafe());
-  } else {
-    window.Stage.go(window.Scenes.prologue);
+  // 그림을 모두 받아 둔 뒤 시작 (js/preload.js — 로딩 화면)
+  const begin = () => {
+    if (window.Save.get('prologueDone')) {
+      window.Stage.go(() => window.Scenes.cafe());
+    } else {
+      window.Stage.go(window.Scenes.prologue);
+    }
+  };
+  // GAME.loadingScreen 이 false 면 로딩 화면 없이 바로 시작하고, 그림은 뒤에서 조용히 받아 둠 (발표용)
+  if (window.Preload && window.GAME.loadingScreen !== false) window.Preload.run().then(begin, begin);
+  else {
+    begin();
+    if (window.Preload) window.Preload.warm();
   }
 })();

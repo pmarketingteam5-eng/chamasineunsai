@@ -8,12 +8,16 @@ window.Stage = (function () {
   // 1920×1008 화면을 창 크기에 맞게 통째로 확대·축소하고 가운데 정렬
   function fit() {
     const { width, height } = window.GAME;
-    const scale = Math.min(window.innerWidth / width, window.innerHeight / height);
+    // 폰에서도 실제로 보이는 화면 크기 기준으로 맞춤
+    const vw = document.documentElement.clientWidth || window.innerWidth;
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const scale = Math.min(vw / width, vh / height);
     stage.style.transform = `scale(${scale})`;
-    stage.style.left = `${(window.innerWidth - width * scale) / 2}px`;
-    stage.style.top = `${(window.innerHeight - height * scale) / 2}px`;
+    stage.style.left = `${(vw - width * scale) / 2}px`;
+    stage.style.top = `${(vh - height * scale) / 2}px`;
   }
   window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', () => setTimeout(fit, 300)); // 폰을 돌렸을 때
   fit();
 
   // 요소 만들기: el('div', 'class-name', '텍스트')
@@ -120,6 +124,8 @@ window.Stage = (function () {
     if (window.Profile) window.Profile.sceneChanged(next);
     // 배경음악: 장면이 { bgm: false } 가 아니면 흐르기 시작 (프롤로그 편지만 조용히)
     if (window.Sfx && next.bgm !== false) window.Sfx.bgm.start();
+    // 딸깍 소리: 찻잎 넣기·따르기·마시기처럼 { click: false } 인 장면에선 끔
+    if (window.Sfx) window.Sfx.setSceneClick(next.click !== false);
     await wait(30);
     next.el.style.opacity = '1';
 

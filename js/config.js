@@ -5,6 +5,8 @@
 window.GAME = {
   // S4 우림 화면 왼쪽 위 '건너뛰기' 버튼 (발표용). 실제 배포 때는 false 로
   brewSkipButton: true,
+  // 처음 '찻자리를 준비하고 있어요' 로딩 화면. false 면 바로 시작하고 그림은 뒤에서 받음 (발표용)
+  loadingScreen: false,
 
   // 기준 화면 크기 (모든 위치·크기는 이 크기 기준 px)
   width: 1920,
@@ -13,92 +15,92 @@ window.GAME = {
   // 에셋 경로. 파일이 없으면 자동으로 임시 그림(placeholder)이 보입니다.
   assets: {
     bg: {
-      hangang: 'assets/images/bg_hangang.png',
-      seoulforest: 'assets/images/bg_seoulforest.png',
+      hangang: 'assets/images/bg_hangang.webp',
+      seoulforest: 'assets/images/bg_seoulforest.webp',
     },
     // 창밖 풍경을 움직이게 하는 층 그림 (창 안쪽만 잘라 둔 것, js/liveBg.js)
     live: {
       hangang: {
-        sky: 'assets/images/bg_hangang_sky.png',             // 이음매 없이 반복되는 하늘·구름 띠
-        skyMask: 'assets/images/bg_hangang_skymask.png',     // 하늘이 보이는 자리
-        water: 'assets/images/bg_hangang_water.png',         // 강물만 (교각·배를 지운 물결 무늬)
-        waterMask: 'assets/images/bg_hangang_watermask.png', // 강물 자리 (다리 아래부터)
-        train: 'assets/images/bg_hangang_train.png',         // 다리 위 열차
-        trainPlate: 'assets/images/bg_hangang_trainplate.png', // 열차가 있던 자리를 메우는 조각
+        sky: 'assets/images/bg_hangang_sky.webp',             // 이음매 없이 반복되는 하늘·구름 띠
+        skyMask: 'assets/images/bg_hangang_skymask.webp',     // 하늘이 보이는 자리
+        water: 'assets/images/bg_hangang_water.webp',         // 강물만 (교각·배를 지운 물결 무늬)
+        waterMask: 'assets/images/bg_hangang_watermask.webp', // 강물 자리 (다리 아래부터)
+        train: 'assets/images/bg_hangang_train.webp',         // 다리 위 열차
+        trainPlate: 'assets/images/bg_hangang_trainplate.webp', // 열차가 있던 자리를 메우는 조각
       },
       seoulforest: {
-        f2: 'assets/images/bg_seoulforest_f2.png', // 나뭇잎만 바람에 쏠린 프레임 2~4 (창 안쪽만, 1번은 원본)
-        f3: 'assets/images/bg_seoulforest_f3.png',
-        f4: 'assets/images/bg_seoulforest_f4.png',
-        leafSheet: 'assets/images/falling_leaves_sheet.png', // 떨어지는 잎 4칸×3줄 (빨강·주황·은행)
+        f2: 'assets/images/bg_seoulforest_f2.webp', // 나뭇잎만 바람에 쏠린 프레임 2~4 (창 안쪽만, 1번은 원본)
+        f3: 'assets/images/bg_seoulforest_f3.webp',
+        f4: 'assets/images/bg_seoulforest_f4.webp',
+        leafSheet: 'assets/images/falling_leaves_sheet.webp', // 떨어지는 잎 4칸×3줄 (빨강·주황·은행)
       },
     },
-    paperCard: 'assets/images/paper_card.png',       // 9-slice 96×96, 테두리 24px (모든 대화창·카드)
-    envelopeClosed: 'assets/images/envelope_closed.png', // 480×300
-    envelopeOpen: 'assets/images/envelope_open.png',     // 480×300
-    letterPaper: 'assets/images/letter_paper.png',       // 720×960, 세로 괘선
-    sealIcon: 'assets/images/letter_seal_icon.png',      // 48×48, 아직 안 마신 차 칸
-    tableCloseup: 'assets/images/table_closeup.png',     // 1920×1008, S1 다탁 (없으면 임시 그림)
-    teapotSide: 'assets/images/teapot_side.png',         // 360×300, S1 주전자 (없으면 임시 그림)
-    teapotBody: 'assets/images/teapot_body.png',         // 360×300, S3 몸통. 뚜껑과 겹치면 닫힌 주전자
-    teapotLid: 'assets/images/teapot_lid.png',           // 360×300, S3 뚜껑
-    cupFront: 'assets/images/cup_front.png',             // 220×160, S1 찻잔 (없으면 임시 그림)
+    paperCard: 'assets/images/paper_card.webp',       // 9-slice 96×96, 테두리 24px (모든 대화창·카드)
+    envelopeClosed: 'assets/images/envelope_closed.webp', // 480×300
+    envelopeOpen: 'assets/images/envelope_open.webp',     // 480×300
+    letterPaper: 'assets/images/letter_paper.webp',       // 720×960, 세로 괘선
+    sealIcon: 'assets/images/letter_seal_icon.webp',      // 48×48, 아직 안 마신 차 칸
+    tableCloseup: 'assets/images/table_closeup.webp',     // 1920×1008, S1 다탁 (없으면 임시 그림)
+    teapotSide: 'assets/images/teapot_side.webp',         // 360×300, S1 주전자 (없으면 임시 그림)
+    teapotBody: 'assets/images/teapot_body.webp',         // 360×300, S3 몸통. 뚜껑과 겹치면 닫힌 주전자
+    teapotLid: 'assets/images/teapot_lid.webp',           // 360×300, S3 뚜껑
+    cupFront: 'assets/images/cup_front.webp',             // 220×160, S1 찻잔 (없으면 임시 그림)
     // STEP 2 이후에 쓸 에셋 (등록만 해 둠)
-    teaBox: 'assets/images/tea_box_open.png',            // 900×500, S1·S2 차 상자 (열린 상자)
-    teaBoxClosed: 'assets/images/tea_box_closed.png',    // 900×500, S1 처음엔 닫힌 상자 (같은 크기·위치)
+    teaBox: 'assets/images/tea_box_open.webp',            // 900×500, S1·S2 차 상자 (열린 상자)
+    teaBoxClosed: 'assets/images/tea_box_closed.webp',    // 900×500, S1 처음엔 닫힌 상자 (같은 크기·위치)
     leafIcons: [                                         // 각 96×96, S2 차 상자 칸
-      'assets/images/leaf_icon_01.png', // 작설 녹차
-      'assets/images/leaf_icon_02.png', // 연잎차
-      'assets/images/leaf_icon_03.png', // 국화차
-      'assets/images/leaf_icon_04.png', // 매화차
-      'assets/images/leaf_icon_05.png', // 황차
+      'assets/images/leaf_icon_01.webp', // 작설 녹차
+      'assets/images/leaf_icon_02.webp', // 연잎차
+      'assets/images/leaf_icon_03.webp', // 국화차
+      'assets/images/leaf_icon_04.webp', // 매화차
+      'assets/images/leaf_icon_05.webp', // 황차
     ],
-    scoop: 'assets/images/scoop.png',                    // 200×80, S3 찻숟가락
-    teapotCutawayBack: 'assets/images/teapot_cutaway_back.png', // 720×600, S4 단면 안쪽
-    teapotCutaway: 'assets/images/teapot_cutaway.png', // 720×600, S4 단면 앞(창 투명)
-    waterMask: 'assets/images/water_mask.png',         // 720×600, S4 물 모양
-    steamSheet: 'assets/images/steam_sheet.png',       // S4 김
-    bubble: 'assets/images/bubble.png',                // S4 기포
-    leafBits: 'assets/images/leaf_bits.png',           // S3 떨어지는 찻잎 조각
-    waterKettle: 'assets/images/water_kettle.png',     // 288×240, S3 물 붓는 무쇠 주전자
-    incenseStand: 'assets/images/incense_stand.png',  // 315×931, S4 향 받침대
-    teaTable: 'assets/images/tea_table.png',          // 700×505, S4 주전자 아래 둥근 다탁
-    incense: 'assets/images/incense.png',              // 24×320 → S4 향 (2.5배)
-    incenseEmber: 'assets/images/incense_ember.png', // 16×16 → 3배
-    stampBoard: 'assets/images/stamp_board.png',         // 960×540, D 도장판
+    scoop: 'assets/images/scoop.webp',                    // 200×80, S3 찻숟가락
+    teapotCutawayBack: 'assets/images/teapot_cutaway_back.webp', // 720×600, S4 단면 안쪽
+    teapotCutaway: 'assets/images/teapot_cutaway.webp', // 720×600, S4 단면 앞(창 투명)
+    waterMask: 'assets/images/water_mask.webp',         // 720×600, S4 물 모양
+    steamSheet: 'assets/images/steam_sheet.webp',       // S4 김
+    bubble: 'assets/images/bubble.webp',                // S4 기포
+    leafBits: 'assets/images/leaf_bits.webp',           // S3 떨어지는 찻잎 조각
+    waterKettle: 'assets/images/water_kettle.webp',     // 288×240, S3 물 붓는 무쇠 주전자
+    incenseStand: 'assets/images/incense_stand.webp',  // 315×931, S4 향 받침대
+    teaTable: 'assets/images/tea_table.webp',          // 700×505, S4 주전자 아래 둥근 다탁
+    incense: 'assets/images/incense.webp',              // 24×320 → S4 향 (2.5배)
+    incenseEmber: 'assets/images/incense_ember.webp', // 16×16 → 3배
+    stampBoard: 'assets/images/stamp_board.webp',         // 960×540, D 도장판
     stamps: [                                            // 각 128×128, 차별 도장
-      'assets/images/stamp_01.png', // 작설 녹차
-      'assets/images/stamp_02.png', // 연잎차
-      'assets/images/stamp_03.png', // 국화차
-      'assets/images/stamp_04.png', // 매화차
-      'assets/images/stamp_05.png', // 황차
+      'assets/images/stamp_01.webp', // 작설 녹차
+      'assets/images/stamp_02.webp', // 연잎차
+      'assets/images/stamp_03.webp', // 국화차
+      'assets/images/stamp_04.webp', // 매화차
+      'assets/images/stamp_05.webp', // 황차
     ],
-    birdSheet: 'assets/images/bird_magpie_sheet.png',    // 96×96 × 6프레임, 창밖을 지나가는 새 (장식)
+    birdSheet: 'assets/images/bird_magpie_sheet.webp',    // 96×96 × 6프레임, 창밖을 지나가는 새 (장식)
     // 옷장(P3)과 내 캐릭터
-    wardrobe: 'assets/images/wardrobe.png',              // 888×1258, 닫힌 옷장
-    wardrobeRoom: 'assets/images/bg_wardrobe_room.png',  // 1734×907, 옷장 화면 배경 (한옥 방)
+    wardrobe: 'assets/images/wardrobe.webp',              // 888×1258, 닫힌 옷장
+    wardrobeRoom: 'assets/images/bg_wardrobe_room.webp',  // 1734×907, 옷장 화면 배경 (한옥 방)
     characters: {
       // 모든 캐릭터 그림은 765×1461, 얼굴 위치가 같아서 그대로 겹쳐 쓸 수 있음
       female: {
-        base: 'assets/images/char_f_base.png',           // 기본 스웨터 (아직 옷을 고르기 전)
-        outfit: 'assets/images/char_f_outfit_{n}.png',   // {n} = 01~08
+        base: 'assets/images/char_f_base.webp',           // 기본 스웨터 (아직 옷을 고르기 전)
+        outfit: 'assets/images/char_f_outfit_{n}.webp',   // {n} = 01~08
         face: {                                          // 표정 조각 (옷 그림 위에 겹침)
-          blink: 'assets/images/char_f_face_blink.png',
-          smile: 'assets/images/char_f_face_smile.png',
-          surprised: 'assets/images/char_f_face_surprised.png',
+          blink: 'assets/images/char_f_face_blink.webp',
+          smile: 'assets/images/char_f_face_smile.webp',
+          surprised: 'assets/images/char_f_face_surprised.webp',
         },
       },
       male: {
-        base: 'assets/images/char_m_base.png',
-        outfit: 'assets/images/char_m_outfit_{n}.png',
+        base: 'assets/images/char_m_base.webp',
+        outfit: 'assets/images/char_m_outfit_{n}.webp',
         face: {
-          blink: 'assets/images/char_m_face_blink.png',
-          smile: 'assets/images/char_m_face_smile.png',
-          surprised: 'assets/images/char_m_face_surprised.png',
+          blink: 'assets/images/char_m_face_blink.webp',
+          smile: 'assets/images/char_m_face_smile.webp',
+          surprised: 'assets/images/char_m_face_surprised.webp',
         },
       },
     },
-    outfitIcon: 'assets/images/icon_outfit_{n}.png',     // 256×256, 옷장 칸 그림
+    outfitIcon: 'assets/images/icon_outfit_{n}.webp',     // 256×256, 옷장 칸 그림
   },
 
   // 편지지 이미지 속 세로 괘선 위치 (letter_paper.png 원본 픽셀 기준)

@@ -1,3 +1,8 @@
+/* 픽셀 폰트 '갈무리' (SIL Open Font License, assets/fonts) — 인터넷 없이도 보이도록 게임 폴더에 넣음 */
+@font-face { font-family: Galmuri11; font-weight: 400; font-display: swap; src: url('../assets/fonts/Galmuri11.woff2') format('woff2'); }
+@font-face { font-family: Galmuri11; font-weight: 700; font-display: swap; src: url('../assets/fonts/Galmuri11-Bold.woff2') format('woff2'); }
+@font-face { font-family: Galmuri9; font-weight: 400; font-display: swap; src: url('../assets/fonts/Galmuri9.woff2') format('woff2'); }
+
 /* ===== 기본 ===== */
 :root {
   --wood: #b5652a;
@@ -16,7 +21,7 @@
      --frame-lg : 큰 창(설정, 카드, 일지)은 2배 = 48px
      --frame-sm : 작은 창(버튼, 안내, 토스트)은 1배 = 24px
      글자 여백: 테두리 안쪽 16px (큰 창은 2배라 32px) */
-  --frame-img: url('../assets/images/paper_card.png');
+  --frame-img: url('../assets/images/paper_card.webp');
   --frame-lg: 48px;
   --frame-sm: 24px;
   --pad-lg: 32px;
@@ -34,6 +39,7 @@ body {
   -webkit-user-select: none;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; /* 폰에서 두 번 톡 눌러도 화면이 확대되지 않게 */
   font-family: var(--font);
 }
 
@@ -45,7 +51,8 @@ button {
 
 /* 1920×1008 게임 화면. stage.js가 창 크기에 맞춰 scale 합니다. */
 #stage {
-  position: absolute;
+  /* fixed: 1920px 짜리 무대가 폰 화면 폭을 넓히지 않게 (폰에서 화면이 잘리던 문제) */
+  position: fixed;
   width: 1920px;
   height: 1008px;
   transform-origin: 0 0;
@@ -2225,3 +2232,28 @@ button {
   inset: -8px;
   filter: blur(2px);
 }
+
+/* ===== 로딩 화면 (js/preload.js) ===== */
+#preload {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--night);
+  color: var(--hanji);
+  font-family: var(--font);
+  transition: opacity 500ms ease;
+}
+#preload.done { opacity: 0; pointer-events: none; }
+#preload .pl-box { width: min(80vw, 520px); text-align: center; }
+#preload .pl-title { font-size: clamp(28px, 7vw, 48px); margin-bottom: 28px; letter-spacing: 2px; }
+#preload .pl-bar {
+  height: 14px;
+  border: 3px solid var(--wood);
+  background: #2a1d14;
+  image-rendering: pixelated;
+}
+#preload .pl-fill { height: 100%; width: 0; background: var(--sun); transition: width 200ms linear; }
+#preload .pl-text { margin-top: 16px; font-size: clamp(14px, 3.6vw, 18px); opacity: 0.85; }
